@@ -1,0 +1,76 @@
+================================================================================
+NEXUS AI v12.1.0 — FULL CUMULATIVE REGRESSION TEST EXECUTION LOG
+================================================================================
+Execution Timestamp: 2026-11-05T13:19:08Z
+Node Version: v24.13.0
+Jest Version: v29.7.0
+Environment: test (NODE_ENV=test)
+Command: npx jest --runInBand --json --outputFile=scratch/jest-results.json
+
+--------------------------------------------------------------------------------
+TEST SUITE SUMMARY: 50 PASSED / 50 TOTAL (100% SUITE SUCCESS RATE)
+TOTAL TESTS:        950 PASSED / 950 TOTAL (100% TEST SUCCESS RATE)
+TOTAL SNAPSHOTS:    0
+TOTAL DURATION:     477.365s (7m 57s)
+OUTPUT FILE:        scratch/jest-results.json
+--------------------------------------------------------------------------------
+
+PASS tests/unit/sprint12-phase3-hr-copilot.spec.ts (45.56 s)
+PASS tests/unit/sprint6-workforce-services.spec.ts (11.415 s)
+PASS tests/integration/production-readiness-audit.integration.spec.ts (66.18 s)
+PASS tests/integration/api.integration.spec.ts (32.032 s)
+PASS tests/integration/sprint6-workforce.integration.spec.ts (36.772 s)
+PASS tests/unit/sprint8-learning-services.spec.ts (7.763 s)
+PASS tests/integration/sprint12-phase3-hr-copilot.integration.spec.ts (19.809 s)
+PASS tests/integration/sprint12-ai.integration.spec.ts (33.552 s)
+PASS tests/unit/sprint6-workforce-repositories.spec.ts (8.283 s)
+PASS tests/integration/sprint12-phase7-executive-copilot.integration.spec.ts (16.389 s)
+PASS tests/integration/sprint12-phase4-recruiter-copilot.integration.spec.ts (11.783 s)
+PASS tests/integration/sprint12-phase5-promotion-intelligence.integration.spec.ts (14.756 s)
+PASS tests/unit/sprint7-recruitment-repositories.spec.ts (3.94 s)
+PASS tests/unit/sprint9-document-repositories.spec.ts (2.39 s)
+PASS tests/integration/sprint10-workflow.integration.spec.ts (21.089 s)
+PASS tests/unit/sprint3-hrms.service.spec.ts (1.49 s)
+PASS tests/unit/sprint7-recruitment-services.spec.ts (1.05 s)
+PASS tests/unit/auth.service.spec.ts (1.34 s)
+PASS tests/unit/sprint12-ai-services.spec.ts (9.046 s)
+PASS tests/unit/infrastructure.spec.ts (3.16 s)
+PASS tests/unit/sprint4-payroll.service.spec.ts (1.02 s)
+PASS tests/integration/sprint9-document.integration.spec.ts (4.66 s)
+PASS tests/unit/sprint12-ai-repositories.spec.ts (6.141 s)
+PASS tests/unit/sprint5-performance.service.spec.ts (1.13 s)
+PASS tests/integration/sprint8-learning.integration.spec.ts (5.149 s)
+PASS tests/integration/sprint7-recruitment.integration.spec.ts (4.24 s)
+PASS tests/integration/sprint12-phase6-attrition-intelligence.integration.spec.ts (6.573 s)
+PASS tests/unit/rbac.middleware.spec.ts (0.89 s)
+PASS tests/integration/sprint4-payroll.integration.spec.ts (5.264 s)
+PASS tests/unit/sprint11-experience-services.spec.ts (1.06 s)
+PASS tests/unit/sprint12-phase5-promotion-intelligence.spec.ts (8.729 s)
+PASS tests/unit/sprint12-phase4-recruiter-copilot.spec.ts (8.581 s)
+PASS tests/integration/sprint5-performance.integration.spec.ts (23.14 s)
+PASS tests/unit/sprint9-document-services.spec.ts (2.31 s)
+PASS tests/unit/sprint8-learning-repositories.spec.ts (3.35 s)
+PASS tests/integration/sprint11-experience.integration.spec.ts (7.444 s)
+PASS tests/unit/hrms.service.spec.ts (1.55 s)
+PASS tests/unit/sprint11-experience-engines.spec.ts (0.87 s)
+PASS tests/unit/sprint6-workforce-engines.spec.ts (2.99 s)
+PASS tests/unit/organizations.service.spec.ts (3.24 s)
+PASS tests/unit/sprint12-ai-engines.spec.ts (2.29 s)
+PASS tests/unit/sprint11-experience-repositories.spec.ts (1.57 s)
+PASS tests/unit/sprint10-workflow-repositories.spec.ts (1.61 s)
+PASS tests/unit/sprint12-phase7-executive-copilot.spec.ts (1.71 s)
+PASS tests/unit/sprint12-phase6-attrition-intelligence.spec.ts (5.69 s)
+PASS tests/unit/sprint10-workflow-engines.spec.ts (1.16 s)
+PASS tests/unit/sprint10-workflow-services.spec.ts (3.71 s)
+PASS tests/unit/sprint7-recruitment-engines.spec.ts (2.03 s)
+PASS tests/unit/sprint8-learning-engines.spec.ts (0.95 s)
+PASS tests/unit/sprint9-document-engines.spec.ts (1.07 s)
+
+--------------------------------------------------------------------------------
+CUMULATIVE TEST EXECUTION SUMMARY:
+Test Suites: 50 passed, 50 total
+Tests:       950 passed, 950 total
+Snapshots:   0 total
+Time:        477.365s
+Ran all test suites.
+================================================================================

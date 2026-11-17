@@ -1,0 +1,647 @@
+{
+  "info": {
+    "_postman_id": "c1f7b8a2-7e23-4d2b-967f-nexus-ai-prod-cert",
+    "name": "NEXUS AI v12.1.0 — Enterprise Production Validation Collection",
+    "description": "Comprehensive Postman v2.1 collection validating all Sprint 1 through Sprint 12 enterprise modules, security, RBAC, feature flags, multi-tenancy, and AI Copilots for NEXUS AI v12.1.0.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "organizationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "employeeId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Core & Health",
+      "item": [
+        {
+          "name": "Liveness & Readiness Healthcheck",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "System Status & Feature Flags",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/features",
+              "host": ["{{baseUrl}}"],
+              "path": ["features"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 Authentication & Sessions",
+      "item": [
+        {
+          "name": "Register Organization & Owner",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cert-admin@nexus-enterprise.internal\",\n  \"password\": \"SecurePassw0rd!2026\",\n  \"firstName\": \"Enterprise\",\n  \"lastName\": \"Certifier\",\n  \"organizationName\": \"NEXUS Global Enterprise\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login & Issue Tokens",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.accessToken) {",
+                  "  pm.collectionVariables.set('authToken', json.data.accessToken);",
+                  "  pm.collectionVariables.set('refreshToken', json.data.refreshToken);",
+                  "  pm.collectionVariables.set('organizationId', json.data.user.organizationId);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cert-admin@nexus-enterprise.internal\",\n  \"password\": \"SecurePassw0rd!2026\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Access Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/refresh-token",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "refresh-token"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Authenticated Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 HRMS & Core Workforce",
+      "item": [
+        {
+          "name": "List Employees (Tenant Scoped)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/employees?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["employees"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Employee Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Sarah\",\n  \"lastName\": \"Connor\",\n  \"workEmail\": \"sconnor@nexus-enterprise.internal\",\n  \"department\": \"Engineering\",\n  \"jobTitle\": \"Principal Systems Architect\",\n  \"startDate\": \"2026-01-15T09:00:00.000Z\",\n  \"employmentType\": \"FULL_TIME\",\n  \"salary\": 185000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/employees",
+              "host": ["{{baseUrl}}"],
+              "path": ["employees"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 Attendance & Leaves",
+      "item": [
+        {
+          "name": "Submit Leave Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaveType\": \"ANNUAL\",\n  \"startDate\": \"2026-12-20T00:00:00.000Z\",\n  \"endDate\": \"2026-12-28T00:00:00.000Z\",\n  \"reason\": \"Year-end recess and family commitments\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/leaves",
+              "host": ["{{baseUrl}}"],
+              "path": ["leaves"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Query Attendance Records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendance?month=11&year=2026",
+              "host": ["{{baseUrl}}"],
+              "path": ["attendance"],
+              "query": [
+                { "key": "month", "value": "11" },
+                { "key": "year", "value": "2026" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 Payroll Engine",
+      "item": [
+        {
+          "name": "Initiate Monthly Payroll Run",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"periodMonth\": 11,\n  \"periodYear\": 2026,\n  \"disbursementDate\": \"2026-11-30T17:00:00.000Z\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/payroll/runs",
+              "host": ["{{baseUrl}}"],
+              "path": ["payroll", "runs"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fetch Payslips by Period",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/payroll/payslips?periodMonth=11&periodYear=2026",
+              "host": ["{{baseUrl}}"],
+              "path": ["payroll", "payslips"],
+              "query": [
+                { "key": "periodMonth", "value": "11" },
+                { "key": "periodYear", "value": "2026" }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 Enterprise Workflow Engine",
+      "item": [
+        {
+          "name": "List Pending Workflow Approvals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/workflows/pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["workflows", "pending"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve Workflow Step",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"taskId\": \"task-wf-sample-01\",\n  \"action\": \"APPROVE\",\n  \"comments\": \"Approved by production certifier based on verified SLA compliance.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/workflows/tasks/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["workflows", "tasks", "approve"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "07 Employee Experience Platform (EXP)",
+      "item": [
+        {
+          "name": "List Company Announcements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/exp/announcements",
+              "host": ["{{baseUrl}}"],
+              "path": ["exp", "announcements"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send Peer Recognition / Kudos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipientId\": \"emp-sample-123\",\n  \"badge\": \"INNOVATOR\",\n  \"message\": \"Exceptional leadership during v12.1.0 production release!\",\n  \"points\": 100\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/exp/kudos",
+              "host": ["{{baseUrl}}"],
+              "path": ["exp", "kudos"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "08 AI Knowledge Layer & Semantic Search",
+      "item": [
+        {
+          "name": "Semantic Knowledge Retrieval",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What is the policy for remote work and annual leave accrual?\",\n  \"topK\": 5,\n  \"filter\": {\n    \"category\": \"HR_POLICIES\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ai/knowledge/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "knowledge", "search"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "09 HR Copilot & Workforce Intelligence",
+      "item": [
+        {
+          "name": "HR Policy Q&A Inquiry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"How do employees request parental leave and what documentation is required?\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/copilot/hr/ask",
+              "host": ["{{baseUrl}}"],
+              "path": ["copilot", "hr", "ask"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "10 Recruiter Copilot",
+      "item": [
+        {
+          "name": "Screen & Match Candidate to Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jobOpeningId\": \"job-opening-eng-01\",\n  \"candidateId\": \"cand-alex-445\",\n  \"includeGapAnalysis\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/copilot/recruiter/match",
+              "host": ["{{baseUrl}}"],
+              "path": ["copilot", "recruiter", "match"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "11 Promotion & Career Growth Intelligence",
+      "item": [
+        {
+          "name": "Evaluate Promotion Readiness",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": \"emp-sarah-789\",\n  \"targetJobTitle\": \"Distinguished Enterprise Architect\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/copilot/promotion/evaluate",
+              "host": ["{{baseUrl}}"],
+              "path": ["copilot", "promotion", "evaluate"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "12 Retention & Attrition Intelligence",
+      "item": [
+        {
+          "name": "Predict Flight Risk & Mitigation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": \"emp-sarah-789\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/copilot/attrition/predict",
+              "host": ["{{baseUrl}}"],
+              "path": ["copilot", "attrition", "predict"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "13 Executive Workforce Copilot",
+      "item": [
+        {
+          "name": "Executive Strategy & Health Q&A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"What strategic recommendations do you have for upskilling our engineering teams for cloud scale?\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/copilot/executive/inquire",
+              "host": ["{{baseUrl}}"],
+              "path": ["copilot", "executive", "inquire"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Executive Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inquiryId\": \"inq-sample-999\",\n  \"feedbackScore\": 5,\n  \"comments\": \"High strategic value, actionable insights.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/copilot/executive/feedback",
+              "host": ["{{baseUrl}}"],
+              "path": ["copilot", "executive", "feedback"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

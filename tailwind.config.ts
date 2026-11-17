@@ -1,0 +1,141 @@
+import type { Config } from 'tailwindcss';
+
+const config: Config = {
+  darkMode: ['class', '[data-theme="dark"]'],
+  content: [
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/features/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/shared/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/styles/**/*.{js,ts,jsx,tsx,mdx,css}',
+    './stories/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {
+      fontSize: {
+        'display-xl': ['3.75rem', { lineHeight: '4.25rem', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg': ['3rem', { lineHeight: '3.5rem', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-md': ['2.25rem', { lineHeight: '2.75rem', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'h1': ['1.875rem', { lineHeight: '2.25rem', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'h2': ['1.5rem', { lineHeight: '2rem', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'h3': ['1.25rem', { lineHeight: '1.75rem', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'h4': ['1.125rem', { lineHeight: '1.5rem', letterSpacing: '0', fontWeight: '600' }],
+        'body-lg': ['1rem', { lineHeight: '1.5rem', letterSpacing: '0', fontWeight: '400' }],
+        'body-reg': ['0.875rem', { lineHeight: '1.25rem', letterSpacing: '0', fontWeight: '400' }],
+        'body-sm': ['0.75rem', { lineHeight: '1.125rem', letterSpacing: '0.01em', fontWeight: '400' }],
+        'caption': ['0.6875rem', { lineHeight: '0.875rem', letterSpacing: '0.03em', fontWeight: '500' }],
+        '2xs': ['0.6875rem', { lineHeight: '0.875rem', letterSpacing: '0.04em' }],
+        '3xs': ['0.625rem', { lineHeight: '0.75rem', letterSpacing: '0.05em' }],
+      },
+      colors: {
+        canvas: 'var(--surface-canvas)',
+        panel: 'var(--surface-panel)',
+        card: {
+          DEFAULT: 'var(--surface-card)',
+          hover: 'var(--surface-card-hover)',
+          elevated: 'var(--surface-elevated)',
+          glass: 'var(--surface-glass)',
+        },
+        border: {
+          subtle: 'var(--border-subtle)',
+          strong: 'var(--border-strong)',
+          accent: 'var(--border-accent)',
+          glass: 'var(--border-glass)',
+        },
+        text: {
+          primary: 'var(--text-primary)',
+          secondary: 'var(--text-secondary)',
+          muted: 'var(--text-muted)',
+          inverse: 'var(--text-inverse)',
+        },
+        accent: {
+          primary: '#FF6B00',
+          secondary: '#FFA64D',
+          hover: 'var(--accent-hover)',
+          active: 'var(--accent-active)',
+          subtle: 'var(--accent-subtle)',
+          glow: 'var(--accent-glow)',
+          surface: 'var(--accent-surface)',
+        },
+        brand: {
+          50: '#FFF7ED',
+          100: '#FFEDD5',
+          200: '#FED7AA',
+          300: '#FDBA74',
+          400: '#FFA64D',
+          500: '#FF6B00',
+          600: '#EA580C',
+          700: '#C2410C',
+          800: '#9A3412',
+          900: '#7C2D12',
+        },
+        status: {
+          success: 'var(--color-success)',
+          'success-surface': 'var(--color-success-surface)',
+          warning: 'var(--color-warning)',
+          'warning-surface': 'var(--color-warning-surface)',
+          danger: 'var(--color-danger)',
+          'danger-surface': 'var(--color-danger-surface)',
+          info: 'var(--color-info)',
+          'info-surface': 'var(--color-info-surface)',
+        },
+        ai: {
+          neural: 'var(--ai-neural)',
+          surface: 'var(--ai-surface)',
+          glow: 'var(--ai-glow)',
+          border: 'var(--ai-border)',
+        },
+      },
+      borderRadius: {
+        sm: 'var(--radius-sm)',
+        md: 'var(--radius-md)',
+        lg: 'var(--radius-lg)',
+        xl: 'var(--radius-xl)',
+        '2xl': 'var(--radius-2xl)',
+      },
+      boxShadow: {
+        flat: '0 0 0 1px var(--border-subtle)',
+        raised: '0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 0 0 1px var(--border-subtle)',
+        overlay: '0 8px 16px -2px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--border-strong)',
+        popover: '0 12px 24px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border-strong)',
+        modal: '0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--border-strong)',
+        glow: '0 0 24px -2px rgba(255, 107, 0, 0.35)',
+        'ai-glow': '0 0 30px -4px rgba(255, 107, 0, 0.45)',
+        'glass-edge': 'inset 0 1px 1px 0 rgba(255, 255, 255, 0.1)',
+      },
+      fontFamily: {
+        sans: ['var(--font-sans)', 'Inter Variable', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        secondary: ['var(--font-secondary)', 'IBM Plex Sans', 'Segoe UI', 'sans-serif'],
+        mono: ['var(--font-mono)', 'JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+      animation: {
+        'pulse-subtle': 'pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'orb-float': 'orbFloat 6s ease-in-out infinite',
+        'shimmer': 'shimmer 2.5s linear infinite',
+        'radar-sweep': 'radarSweep 4s linear infinite',
+      },
+      keyframes: {
+        pulseSubtle: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.65' },
+        },
+        orbFloat: {
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg) scale(1)' },
+          '50%': { transform: 'translateY(-8px) rotate(180deg) scale(1.03)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
+        radarSweep: {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
+        },
+      },
+    },
+  },
+  plugins: [require('tailwindcss-animate')],
+};
+
+export default config;

@@ -1,0 +1,177 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261104182025
+Username: ABHISHEK\abhib
+RunAs User: ABHISHEK\abhib
+Configuration Name: 
+Machine: ABHISHEK (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 23444
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\docs\sprint-12-verification\evidence\phase-A\phase-A-test.txt
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> ollama list
+
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> Invoke-RestMethod -Uri http://localhost:11434/api/tags
+
+models
+------
+{@{name=nomic-embed-text:latest; model=nomic-embed-text:latest; modi...
+
+
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> Invoke-RestMethod -Uri http://localhost:11434/api/tags
+
+models
+------
+{@{name=nomic-embed-text:latest; model=nomic-embed-text:latest; modified_at=2026-11-04T13:39:25.6337178+05:30; size=274302450; digest=0a109f422b...
+
+
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> (Invoke-RestMethod -Uri http://localhost:11434/api/tags).models | Select-Object name, size | Format-Table -AutoSize
+
+name                          size
+----                          ----
+nomic-embed-text:latest  274302450
+qwen2.5:7b              4683087332
+
+
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> Get-ChildItem -Path .\src -Recurse -File -Include *.ts,*.js | Select-String -Pattern 'collections|qdrant' | Select-Object -First 25 Path, LineNumber, Line
+
+Path                                                                     LineNumber Line
+----                                                                     ---------- ----
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\config\env.ts                       28   QDRANT_URL: z.string().default('http://localhost:6333'),
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\config\env.ts                       29   QDRANT_API_KEY: z.string().default(''),
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\core\rbac\rbac.constants.ts       1141     description: 'Full management of vector databases, colle...
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....          1 export const QDRANT_COLLECTIONS = [
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....         12 export type QdrantCollectionName = (typeof QDRANT_COLLECTION...
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....         12 import { QdrantCollectionName } from './ai.constants';
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....         66 export interface QdrantPointPayload {
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....         80 export interface QdrantPoint {
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....         83   payload: QdrantPointPayload;
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....         87   collectionName: QdrantCollectionName | string;
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....         98   payload: QdrantPointPayload;
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....        111   collectionName?: QdrantCollectionName | string;
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....        121   collectionName?: QdrantCollectionName | string;
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....        127   collection?: QdrantCollectionName | string;
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....        154   targetCollections?: string[];
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai....        187 export interface CollectionSummaryDto {
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\attrition-int...        416           targetCollections: ['documents', 'performance'],
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\copilots\exec...        234       'Distributed Vector Search (Qdrant)',
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\copilots\exec...        240       'Distributed Vector Search (Qdrant)',
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\copilots\exec...        402             'Sponsor internal LMS pathways for Qdrant vector...
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\copilots\exec...        475           targetCollections: ['documents', 'policies', 'know...
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\copilots\hr-c...        242     const targetCollections = dto.targetCollection
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\copilots\hr-c...        254         targetCollections,
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\copilots\recr...        808     const targetCollections = dto.targetCollection
+C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\copilots\recr...        816         targetCollections,
+
+
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> $envLines = Get-Content .env
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> $urlLine = $envLines | Where-Object { $_ -match '^\s*QDRANT_URL\s*=' } | Select-Object -First 1
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> $keyLine = $envLines | Where-Object { $_ -match '^\s*QDRANT_API_KEY\s*=' } | Select-Object -First 1
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> $qdrantUrl = ($urlLine -replace '^\s*QDRANT_URL\s*=', '').Trim().Trim('"').Trim("'").TrimEnd('/')
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> $qdrantKey = ($keyLine -replace '^\s*QDRANT_API_KEY\s*=', '').Trim().Trim('"').Trim("'")
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> try {
+    $response = Invoke-RestMethod -Uri "$qdrantUrl/collections" -Headers @{ "api-key" = $qdrantKey }
+    $response.result.collections | Select-Object name, status | Format-Table -AutoSize
+    "QDRANT CLOUD CONNECTION: SUCCESS"
+}
+catch {
+    "QDRANT CLOUD CONNECTION: FAILED"
+    $_.Exception.Message
+}
+
+name        status
+----        ------
+documents
+employees
+engagement
+knowledge
+learning
+performance
+policies
+recruitment
+
+
+QDRANT CLOUD CONNECTION: SUCCESS
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> Get-ChildItem .\src\modules\ai -Recurse -Filter "ai.constants.ts" |
+ForEach-Object {
+    Write-Host "`nFile: $($_.FullName)"
+    Get-Content $_.FullName
+}
+
+File: C:\Users\abhib\OneDrive\Desktop\NEXUS-AI\src\modules\ai\ai-shared\ai.constants.ts
+export const QDRANT_COLLECTIONS = [
+  'employees',
+  'documents',
+  'policies',
+  'recruitment',
+  'learning',
+  'performance',
+  'engagement',
+  'knowledge',
+] as const;
+
+export type QdrantCollectionName = (typeof QDRANT_COLLECTIONS)[number];
+
+export const AI_CONSTANTS = {
+  DEFAULT_CHUNK_SIZE: 1000,
+  DEFAULT_CHUNK_OVERLAP: 200,
+  DEFAULT_SCORE_THRESHOLD: 0.65,
+  DEFAULT_TOP_K: 5,
+  MAX_TOP_K: 50,
+  MAX_CONTEXT_TOKENS: 4000,
+  NOMIC_EMBED_DIMENSIONS: 768,
+  BGE_M3_DIMENSIONS: 1024,
+  DEFAULT_CHAT_MODEL: 'qwen2.5:7b',
+  DEFAULT_EMBED_MODEL: 'nomic-embed-text',
+  FALLBACK_EMBED_MODEL: 'bge-m3',
+  CACHE_TTL_MS: 3600000, // 1 hour
+  MAX_CACHE_SIZE: 1000,
+} as const;
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> $body = @{
+    model = "nomic-embed-text"
+    input = "Employees may work remotely up to 3 days per week."
+} | ConvertTo-Json
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> $response = Invoke-RestMethod `
+    -Uri "http://localhost:11434/api/embed" `
+    -Method Post `
+    -ContentType "application/json" `
+    -Body $body
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> "Embedding Model: nomic-embed-text"
+Embedding Model: nomic-embed-text
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> "Vector Dimensions: $($response.embeddings[0].Count)"
+Vector Dimensions: 768
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> "Embedding Generated: $($response.embeddings[0].Count -gt 0)"
+Embedding Generated: True
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> $body = @{
+    model = "qwen2.5:7b"
+    prompt = "Explain an HR Management System in exactly 3 short bullet points."
+    stream = $false
+} | ConvertTo-Json
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> $response = Invoke-RestMethod `
+    -Uri "http://localhost:11434/api/generate" `
+    -Method Post `
+    -ContentType "application/json" `
+    -Body $body
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> "Model: $($response.model)"
+Model: qwen2.5:7b
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> "Response:"
+Response:
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> $response.response
+- An HR Management System (HRMS) automates HR processes and tasks such as employee onboarding, payroll, and benefits administration.
+- It centralizes data and information about employees, improving data accuracy and accessibility for HR and management teams.
+- HRMS offers tools for performance management, attendance tracking, and HR analytics to support strategic decision-making.
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> "Generation Successful: $([bool]$response.response)"
+Generation Successful: True
+PS C:\Users\abhib\OneDrive\Desktop\NEXUS-AI> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261104183315
+**********************
