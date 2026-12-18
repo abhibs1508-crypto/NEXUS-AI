@@ -128,4 +128,5 @@ npm run dev
 | RBAC Permissions Active | **PASS** | 127 permissions across 9 system roles |
 | Feature Flags Active | **PASS** | 13 feature flags (`DOCUMENT_MANAGEMENT` dual-gated with `HRMS`) |
 #   N E X U S - A I  
+ #   N E X U S - A I  
  
